@@ -20,6 +20,10 @@ gh repo create wheel-of-pooltune --public --source . --push
 gh api -X POST repos/{owner}/wheel-of-pooltune/pages -f "source[branch]=main" -f "source[path]=/"
 ```
 
+## Customising
+
+Tap **Customise rules** to add, remove, sort or shuffle rules, write custom ones, and set alternates. Your setup is saved in that browser; **Reset** puts the default rules back.
+
 ## Editing
 
 Everything is in `index.html`: the wheel artwork, the rules list and the spin code. Commit a change and the site updates within a couple of minutes.

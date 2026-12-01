@@ -14,38 +14,77 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;background:#ffffff;color:#695267;font-family:"IBM Plex Sans",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-main{max-width:480px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:20px}
-h1{margin:0;font-size:24px;line-height:1.2;font-weight:700;color:#653c76;text-align:center}
-.stage{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:1/1;padding-top:14px}
-.wheel{width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;display:block;border-radius:50%}
-.wheel svg{width:100%;height:100%;display:block}
+html,body{margin:0;background:#fff;color:#695267;font-family:"IBM Plex Sans",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body.locked{overflow:hidden}
+main{max-width:480px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:26px;line-height:1.2;font-weight:700;color:#653c76;text-align:center}
+h2{margin:0;font-size:18px;line-height:1.35;font-weight:700;color:#653c76}
+h3{margin:0;font-size:16px;line-height:1.4;font-weight:700;color:#653c76}
+p{margin:0}
+button,input{font-family:inherit}
+button{cursor:pointer;transition:background-color 150ms ease-out,transform 150ms ease-out}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #79cadb}
+.stage{position:relative;width:100%;max-width:440px;margin:0 auto;padding-top:14px}
+.wheel-wrap{position:relative;width:100%;aspect-ratio:1/1}
 .spinner{width:100%;height:100%;transform:rotate(0deg);will-change:transform}
-.pointer{position:absolute;left:50%;top:0;width:0;height:0;margin-left:-16px;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid #2f407f;filter:drop-shadow(0 2px 3px rgba(101,60,118,.35));z-index:2;pointer-events:none}
-.hub{position:absolute;left:50%;top:calc(50% + 7px);width:17%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:5px solid #653c76;z-index:2;pointer-events:none}
-.btn{appearance:none;border:0;border-radius:999px;background:#653c76;color:#fff;font:700 18px/1 "IBM Plex Sans",Arial,sans-serif;height:56px;width:100%;cursor:pointer;transition:background-color 150ms ease-out,transform 150ms ease-out}
-.btn:active:not(:disabled){transform:scale(.98)}
-.btn:disabled{opacity:.5;cursor:default}
-.toggle{appearance:none;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:0 4px;border:0;background:none;cursor:pointer;font:600 16px/1.3 "IBM Plex Sans",Arial,sans-serif;color:#653c76;text-align:left}
-.track{flex:0 0 52px;width:52px;height:30px;border-radius:999px;background:#d9d4dc;position:relative;transition:background-color 150ms ease-out}
+.spinner svg{width:100%;height:100%;display:block}
+.pointer{position:absolute;left:50%;top:0;width:0;height:0;margin-left:-15px;border-left:15px solid transparent;border-right:15px solid transparent;border-top:28px solid #2f407f;filter:drop-shadow(0 2px 3px rgba(101,60,118,.35));z-index:2;pointer-events:none}
+.hub{position:absolute;left:50%;top:50%;width:16.4%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:4px solid #653c76;pointer-events:none}
+.primary{appearance:none;border:0;border-radius:999px;background:#653c76;color:#fff;font-size:18px;font-weight:700;height:56px;width:100%}
+.primary:hover:not(:disabled){background:#805c8c}
+.ghost:hover:not(:disabled){background:#f6f6f6}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(101,60,118,.24);background:#fff;color:#653c76;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.icon{flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:transparent;display:flex;align-items:center;justify-content:center;color:#653c76}
+.icon.muted{color:#695267}
+.arrow{flex:0 0 36px;width:36px;height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:#653c76;display:flex;align-items:center;justify-content:center}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 4px;border:0;background:none;color:#653c76;font-size:16px;font-weight:600;text-align:left;width:100%}
+.track{position:relative;flex:0 0 52px;width:52px;height:30px;border-radius:999px;background:#d9d4dc;transition:background-color 150ms ease-out}
 .knob{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(101,60,118,.3);transition:transform 150ms ease-out}
 .toggle[aria-pressed="true"] .track{background:#653c76}
 .toggle[aria-pressed="true"] .knob{transform:translateX(22px)}
-.toggle:disabled{opacity:.5;cursor:default}
-.btn:focus-visible,.wheel:focus-visible,.toggle:focus-visible,summary:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #79cadb}
-.result{background:#f6f6f6;border-radius:18px;padding:16px 18px;min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.result{min-height:92px;padding:16px 18px;border-radius:18px;background:#f6f6f6;display:flex;flex-direction:column;justify-content:center;gap:6px}
 .result .top{display:flex;align-items:center;gap:10px}
 .result .name{font-size:22px;line-height:1.2;font-weight:700;color:#653c76}
-.result .pts{margin-left:auto;font-size:14px;font-weight:600;color:#695267;white-space:nowrap}
-.result p{margin:0;font-size:16px;line-height:1.45}
-.dot{flex:0 0 14px;width:14px;height:14px;border-radius:50%}
-details{border-top:1px solid rgba(101,60,118,.12);padding-top:12px}
-summary{cursor:pointer;font-weight:700;color:#653c76;font-size:17px;min-height:44px;display:flex;align-items:center;border-radius:8px}
-ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
-li{display:flex;gap:10px;align-items:flex-start}
-li .dot{flex-basis:12px;width:12px;height:12px;margin-top:5px}
-li p{margin:0;font-size:15px;line-height:1.4}
-li strong{color:#653c76}
+.result .pts{margin-left:auto;font-size:14px;font-weight:600;white-space:nowrap}
+.result p,.stack p{font-size:16px;line-height:1.45}
+.dot{flex:0 0 14px;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(101,60,118,.24)}
+.stack[hidden]{display:none}
+.stack{display:flex;flex-direction:column;gap:12px;padding:16px 18px;border-radius:18px;border:2px solid #79cadb}
+.stack .head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stack .hint{font-size:15px;line-height:1.4}
+.stack .item{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4}
+.num{flex:0 0 24px;width:24px;height:24px;margin-top:1px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+strong{color:#653c76}
+.rules{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid rgba(101,60,118,.12)}
+.rules .head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rule{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4}
+.rule .dot{flex-basis:12px;width:12px;height:12px;margin-top:5px}
+.overlay{position:fixed;inset:0;background:rgba(20,20,19,.35);z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:16px 12px;overflow-y:auto}
+.overlay[hidden]{display:none}
+.dialog{width:100%;max-width:480px;padding:20px;border-radius:24px;background:#fff;box-shadow:0 28px 80px rgba(101,60,118,.16);display:flex;flex-direction:column;gap:16px}
+.dialog .head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dialog h2{font-size:22px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:#f6f6f6}
+.tab{flex:1 1 0;min-height:40px;border:0;border-radius:999px;font-size:15px;font-weight:600;background:transparent;color:#653c76}
+.tab[aria-selected="true"]{background:#653c76;color:#fff}
+.hint{font-size:14px;line-height:1.4}
+.slots,.avail{display:flex;flex-direction:column;gap:8px}
+.slot{display:flex;align-items:center;gap:6px;min-height:48px}
+.badge{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(101,60,118,.12)}
+.slot .text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.slot .title{font-size:16px;line-height:1.3;font-weight:600;color:#653c76;overflow-wrap:anywhere}
+.slot .title.empty{font-weight:400;font-style:italic;color:#695267}
+.slot .sub{font-size:13px;line-height:1.3}
+.slot input{flex:1 1 auto;min-width:0;height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(101,60,118,.24);font-size:16px;color:#653c76;background:#fff}
+.row-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.avail-section{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid rgba(101,60,118,.12)}
+.av{display:flex;align-items:center;gap:8px;min-height:48px}
+.av .text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.av .title{font-size:16px;line-height:1.3;font-weight:600;color:#653c76}
+.av .desc{font-size:13px;line-height:1.35}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -53,101 +92,449 @@ li strong{color:#653c76}
   <h1>Wheel of Pooltune</h1>
   <div class="stage">
     <div class="pointer"></div>
-    <button class="wheel" id="wheel" type="button" aria-label="Spin the wheel">
-      <div class="spinner" id="spinner"><svg viewBox="0 0 684 684" aria-hidden="true" focusable="false" font-family="IBM Plex Sans, Arial, sans-serif"><circle cx="342" cy="342" r="342" fill="#653c76"/><path d="M342,342 L321.35,46.72 A296,296 0 0 1 362.65,46.72 Z" fill="#111111"/><path d="M342,342 L362.65,46.72 A296,296 0 0 1 501.77,92.82 Z" fill="#653c76"/><path d="M342,342 L501.77,92.82 A296,296 0 0 1 601.72,200.00 Z" fill="#79cadb"/><path d="M342,342 L601.72,200.00 A296,296 0 0 1 638.00,342.00 Z" fill="#e46138"/><path d="M342,342 L638.00,342.00 A296,296 0 0 1 601.72,484.00 Z" fill="#fab743"/><path d="M342,342 L601.72,484.00 A296,296 0 0 1 501.77,591.18 Z" fill="#2f407f"/><path d="M342,342 L501.77,591.18 A296,296 0 0 1 362.65,637.28 Z" fill="#67bd9d"/><path d="M342,342 L321.35,637.28 A296,296 0 0 1 182.23,591.18 Z" fill="#653c76"/><path d="M342,342 L182.23,591.18 A296,296 0 0 1 82.28,484.00 Z" fill="#79cadb"/><path d="M342,342 L82.28,484.00 A296,296 0 0 1 46.00,342.00 Z" fill="#e46138"/><path d="M342,342 L46.00,342.00 A296,296 0 0 1 82.28,200.00 Z" fill="#fab743"/><path d="M342,342 L82.28,200.00 A296,296 0 0 1 182.23,92.82 Z" fill="#2f407f"/><path d="M342,342 L182.23,92.82 A296,296 0 0 1 321.35,46.72 Z" fill="#67bd9d"/><path d="M342,342 L362.65,637.28 A296,296 0 0 1 321.35,637.28 Z" fill="#d4af37"/><text id="lbl-0" x="270" y="0" transform="translate(342,342) rotate(-90.000)" text-anchor="end" dominant-baseline="central" font-weight="700" font-size="14" fill="#ffffff">Full recovery</text><text x="0" y="-313" transform="translate(342,342) rotate(0.000)" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="28" fill="#ffffff">7</text><text id="lbl-1" x="270" y="0" transform="translate(342,342) rotate(-71.667)" text-anchor="end" dominant-baseline="central" font-weight="700" font-size="18" fill="#ffffff">Backwards pool</text><text x="0" y="-313" transform="translate(342,342) rotate(18.333)" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="28" fill="#ffffff">2</text><text id="lbl-2" x="270" y="0" transform="translate(342,342) rotate(-43.000)" text-anchor="end" dominant-baseline="central" font-weight="700" font-size="18" fill="#653c76">No chalk</text><text x="0" y="-313" transform="translate(342,342) rotate(47.000)" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="28" fill="#ffffff">3</text><text id="lbl-3" x="270" y="0" transform="translate(342,342) rotate(-14.333)" text-anchor="end" dominant-baseline="central" font-weight="700" font-size="18" fill="#ffffff">FULL POWER</text><text x="0" y="-313" transform="translate(342,342) rotate(75.667)" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="28" fill="#ffffff">4</text><text id="lbl-4" x="270" y="0" transform="translate(342,342) rotate(14.333)" text-anchor="end" dominant-baseline="central" font-weight="700" font-size="18" fill="#2f407f">Opposite hand</text><text x="0" y="-313" transform="translate(342,342) rotate(104.333)" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="28" fill="#ffffff">5</text><text id="lbl-5" x="270" y="0" transform="translate(342,342) rotate(43.000)" text-anchor="end" dominant-baseline="central" font-weight="700" font-size="18" fill="#ffffff">Resurrection</text><text x="0" y="-313" transform="translate(342,342) rotate(133.000)" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="28" fill="#ffffff">2</text><text id="lbl-6" x="270" y="0" transform="translate(342,342) rotate(71.667)" text-anchor="end" dominant-baseline="central" font-weight="700" font-size="18" fill="#2f407f">Swap sides</text><text x="0" y="-313" transform="translate(342,342) rotate(161.667)" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="28" fill="#ffffff">3</text><text id="lbl-7" x="270" y="0" transform="translate(342,342) rotate(108.333)" text-anchor="end" dominant-baseline="central" font-weight="700" font-size="18" fill="#ffffff">One handed</text><text x="0" y="-313" transform="translate(342,342) rotate(198.333)" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="28" fill="#ffffff">4</text><text id="lbl-8" x="270" y="0" transform="translate(342,342) rotate(137.000)" text-anchor="end" dominant-baseline="central" font-weight="700" font-size="18" fill="#653c76">Spin again and stack</text><text id="lbl-9" x="270" y="0" transform="translate(342,342) rotate(165.667)" text-anchor="end" dominant-baseline="central" font-weight="700" font-size="18" fill="#ffffff">± Cue ball</text><text x="0" y="-313" transform="translate(342,342) rotate(255.667)" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="28" fill="#ffffff">2</text><text id="lbl-10" x="270" y="0" transform="translate(342,342) rotate(194.333)" text-anchor="end" dominant-baseline="central" font-weight="700" font-size="18" fill="#2f407f">Snookered</text><text x="0" y="-313" transform="translate(342,342) rotate(284.333)" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="28" fill="#ffffff">3</text><text id="lbl-11" x="270" y="0" transform="translate(342,342) rotate(223.000)" text-anchor="end" dominant-baseline="central" font-weight="700" font-size="18" fill="#ffffff">Pyramid</text><text x="0" y="-313" transform="translate(342,342) rotate(313.000)" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="28" fill="#ffffff">4</text><text id="lbl-12" x="270" y="0" transform="translate(342,342) rotate(251.667)" text-anchor="end" dominant-baseline="central" font-weight="700" font-size="18" fill="#2f407f">Spin on the clock</text><text x="0" y="-313" transform="translate(342,342) rotate(341.667)" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="28" fill="#ffffff">5</text><text id="lbl-13" x="270" y="0" transform="translate(342,342) rotate(90.000)" text-anchor="end" dominant-baseline="central" font-weight="700" font-size="14" fill="#111111">Castration</text><text x="0" y="-313" transform="translate(342,342) rotate(180.000)" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="28" fill="#ffffff">6</text><circle cx="342" cy="342" r="296" fill="none" stroke="#ffffff" stroke-width="3"/><line x1="342" y1="342" x2="318.14" y2="0.83" stroke="#ffffff" stroke-width="2"/><line x1="342" y1="342" x2="365.86" y2="0.83" stroke="#ffffff" stroke-width="2"/><line x1="342" y1="342" x2="526.59" y2="54.10" stroke="#ffffff" stroke-width="2"/><line x1="342" y1="342" x2="642.08" y2="177.94" stroke="#ffffff" stroke-width="2"/><line x1="342" y1="342" x2="684.00" y2="342.00" stroke="#ffffff" stroke-width="2"/><line x1="342" y1="342" x2="642.08" y2="506.06" stroke="#ffffff" stroke-width="2"/><line x1="342" y1="342" x2="526.59" y2="629.90" stroke="#ffffff" stroke-width="2"/><line x1="342" y1="342" x2="318.14" y2="683.17" stroke="#ffffff" stroke-width="2"/><line x1="342" y1="342" x2="157.41" y2="629.90" stroke="#ffffff" stroke-width="2"/><line x1="342" y1="342" x2="41.92" y2="506.06" stroke="#ffffff" stroke-width="2"/><line x1="342" y1="342" x2="0.00" y2="342.00" stroke="#ffffff" stroke-width="2"/><line x1="342" y1="342" x2="41.92" y2="177.94" stroke="#ffffff" stroke-width="2"/><line x1="342" y1="342" x2="157.41" y2="54.10" stroke="#ffffff" stroke-width="2"/><line x1="342" y1="342" x2="365.86" y2="683.17" stroke="#ffffff" stroke-width="2"/><circle cx="342" cy="342" r="341" fill="none" stroke="#ffffff" stroke-width="2"/></svg></div>
-    </button>
-    <div class="hub"></div>
+    <div class="wheel-wrap">
+      <div class="spinner" id="spinner"></div>
+      <div class="hub"></div>
+    </div>
   </div>
-  <button class="btn" id="spin" type="button">Spin</button>
-  <button class="toggle" id="alt" type="button" aria-pressed="false">
-    <span>Alt rules</span>
+  <button class="primary" id="spin" type="button">Spin</button>
+  <button class="toggle" id="altToggle" type="button" aria-pressed="false">
+    <span>Alternate rules</span>
     <span class="track" aria-hidden="true"><span class="knob"></span></span>
   </button>
-  <div class="result" id="result" aria-live="polite">
-    <p>Tap Spin or the wheel.</p>
-  </div>
-  <details>
-    <summary>All rules</summary>
-    <ul id="rules"></ul>
-  </details>
+  <div class="result" id="result" aria-live="polite"><p>Tap Spin.</p></div>
+  <div class="stack" id="stack" hidden></div>
+  <section class="rules">
+    <div class="head">
+      <h2 id="rulesHeading">Rules</h2>
+      <button class="pill ghost" id="openCustomise" type="button">Customise rules</button>
+    </div>
+    <div id="rulesList"></div>
+  </section>
 </main>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="customise-title"></div>
+</div>
+
 <script>
 (function () {
-  var SLICES = [{"id": 0, "label": "Full recovery", "rule": "All your balls go back on the table, spaced evenly along the long centre line.", "bg": "#111111", "pts": 7, "s": -4, "e": 4}, {"id": 1, "label": "Backwards pool", "rule": "Your colours become the cue ball. Strike one of your colours instead of the white; it must hit the white before anything is potted.", "bg": "#653c76", "pts": 2, "s": 4.0, "e": 32.66666666666667}, {"id": 2, "label": "No chalk", "rule": "No chalking. Polish your tip instead. Opponent may help", "bg": "#79cadb", "pts": 3, "s": 32.66666666666667, "e": 61.33333333333334, "altLabel": "Miscellaneous cue", "altRule": "Use a random object, assigned to you by your opponent, as your cue."}, {"id": 3, "label": "FULL POWER", "rule": "Hit the cue ball as hard as you can. Holding back is a foul.", "bg": "#e46138", "pts": 4, "s": 61.333333333333336, "e": 90.0}, {"id": 4, "label": "Opposite hand", "rule": "Play with your other hand.", "bg": "#fab743", "pts": 5, "s": 90.0, "e": 118.66666666666667}, {"id": 5, "label": "Resurrection", "rule": "Before your shot, your opponent puts one of your potted balls back on the table, anywhere they like.", "bg": "#2f407f", "pts": 2, "s": 118.66666666666667, "e": 147.33333333333334}, {"id": 6, "label": "Swap sides", "rule": "Swap colours with your opponent. If you were reds, you’re now yellows.", "bg": "#67bd9d", "pts": 3, "s": 147.33333333333334, "e": 176.0}, {"id": 7, "label": "One handed", "rule": "No bridge hand.", "bg": "#653c76", "pts": 4, "s": 184.0, "e": 212.66666666666666}, {"id": 8, "label": "Spin again and stack", "rule": "Spin again. The number on the rim where your first re-spin lands is how many <em>different</em> rules you need applied. All rules stack.", "bg": "#79cadb", "pts": null, "s": 212.66666666666666, "e": 241.33333333333331}, {"id": 9, "label": "± Cue ball", "rule": "Place an extra cue ball anywhere behind the baulk line. If there are already two on the table, your opponent removes one.", "bg": "#e46138", "pts": 2, "s": 241.33333333333334, "e": 270.0}, {"id": 10, "label": "Snookered", "rule": "Your opponent can move any ball on the table, as long as it leaves you snookered.", "bg": "#fab743", "pts": 3, "s": 270.0, "e": 298.6666666666667}, {"id": 11, "label": "Pyramid", "rule": "The white must go in, whether or not you pot; if it doesn't, it's a foul. If the white goes in and you pot, place it anywhere for your next shot. If the white goes in but you don't pot, it goes on the black spot and it's your opponent's turn.", "bg": "#2f407f", "pts": 4, "s": 298.6666666666667, "e": 327.33333333333337}, {"id": 12, "label": "Spin on the clock", "rule": "Look at a clock, strike the cue ball wherever the second hand is pointing, as if the ball were the clock face.", "bg": "#67bd9d", "pts": 5, "s": 327.33333333333337, "e": 356.00000000000006, "altLabel": "Substitution", "altRule": "Choose someone nearby to take your shot for you."}, {"id": 13, "label": "Castration", "rule": "All your balls come off the table. You’re now on the 8 ball.", "bg": "#d4af37", "pts": 6, "s": 176, "e": 184}];
-  var ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 13];
-  var spinner = document.getElementById('spinner');
-  var btn = document.getElementById('spin');
-  var wheelBtn = document.getElementById('wheel');
-  var altBtn = document.getElementById('alt');
-  var result = document.getElementById('result');
-  var rulesList = document.getElementById('rules');
-  var rotation = 0, spinning = false, alt = false, last = null;
+  var LIBRARY = {"backwards": {"title": "Backwards pool", "rule": "Your colours become the cue ball. Strike one of your colours instead of the white; it must hit the white before anything is potted."}, "nochalk": {"title": "No chalk", "rule": "No chalking. Polish your tip instead. Opponent may help"}, "fullpower": {"title": "FULL POWER", "rule": "Hit the cue ball as hard as you can. Holding back is a foul."}, "opposite": {"title": "Opposite hand", "rule": "Play with your other hand."}, "resurrection": {"title": "Resurrection", "rule": "Before your shot, your opponent puts one of your potted balls back on the table, anywhere they like."}, "swap": {"title": "Swap sides", "rule": "Swap colours with your opponent. If you were reds, you’re now yellows."}, "onehanded": {"title": "One handed", "rule": "No bridge hand."}, "cueball": {"title": "± Cue ball", "rule": "Place an extra cue ball anywhere behind the baulk line. If there are already two on the table, your opponent removes one."}, "snookered": {"title": "Snookered", "rule": "Your opponent can move any ball on the table, as long as it leaves you snookered."}, "pyramid": {"title": "Pyramid", "rule": "The white must go in, whether or not you pot; if it doesn't, it's a foul. If the white goes in and you pot, place it anywhere for your next shot. If the white goes in but you don't pot, it goes on the black spot and it's your opponent's turn."}, "clock": {"title": "Spin on the clock", "rule": "Look at a clock, strike the cue ball wherever the second hand is pointing, as if the ball were the clock face."}, "misc": {"title": "Miscellaneous cue", "rule": "Use a random object, assigned to you by your opponent, as your cue."}, "substitution": {"title": "Substitution", "rule": "Choose someone nearby to take your shot for you."}};
+  var SPECIALS = {"top": {"title": "Full recovery", "rule": "All your balls go back on the table, spaced evenly along the long centre line."}, "bottom": {"title": "Castration", "rule": "All your balls come off the table. You’re now on the 8 ball."}, "altrules": {"title": "Alternate rules", "rule": "Switches alternate rules on or off."}, "spinagain": {"title": "Spin again and stack", "rule": "Spin again. The number on the rim where your first re-spin lands is how many different rules you need applied. All rules stack."}};
+  // Default rule set: what's restored by Reset.
+  var DEFAULT_SLOTS = [{"key": "backwards", "alt": null}, {"key": "nochalk", "alt": "misc"}, {"key": "fullpower", "alt": null}, {"key": "opposite", "alt": null}, {"key": "resurrection", "alt": null}, {"key": "swap", "alt": null}, {"key": "onehanded", "alt": null}, {"key": "cueball", "alt": null}, {"key": "snookered", "alt": null}, {"key": "pyramid", "alt": null}, {"key": "clock", "alt": "substitution"}];
+  var STACK_KEY = 'spinagain';
+  var THIN = 8;           // Full recovery, Castration
+  var FIXED = 172 / 12;   // Spin again and stack, Alternate rules
+  var RIM_CYCLE = [2, 3, 4, 5];
+  var PAL = [
+    { bg: '#653c76', fg: '#ffffff' }, { bg: '#79cadb', fg: '#653c76' }, { bg: '#e46138', fg: '#ffffff' },
+    { bg: '#fab743', fg: '#2f407f' }, { bg: '#2f407f', fg: '#ffffff' }, { bg: '#67bd9d', fg: '#2f407f' }
+  ];
+  var TOP_C = { bg: '#111111', fg: '#ffffff' };
+  var BOTTOM_C = { bg: '#d4af37', fg: '#111111' };
+  var LIGHT_C = { bg: '#f6f6f6', fg: '#653c76' };
+  var EMPTY_C = { bg: '#ECEEF1', fg: '#695267' };
+  var STORE = 'pooltune-v2';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var DURATION = reduce ? 1200 : 5000;
+  var SPIN_MS = reduce ? 1200 : 5000;
 
-  try { alt = localStorage.getItem('poolwheel-alt') === '1'; } catch (e) {}
+  var ICONS = {
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    tick: '<path d="M20 6 9 17l-5-5"/>',
+    plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+    up: '<path d="m18 15-6-6-6 6"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    shuffle: '<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/>',
+    reset: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+    reverse: '<g transform="rotate(-45 12 12)"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></g>'
+  };
+  function icon(name) {
+    return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + '</svg>';
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function copySlots(list, start) {
+    return list.map(function (s, i) { return { sid: start + i, key: s.key || null, alt: s.alt || null }; });
+  }
 
-  function label(s) { return alt && s.altLabel ? s.altLabel : s.label; }
-  function rule(s) { return alt && s.altRule ? s.altRule : s.rule; }
-  function byId(id) { for (var i = 0; i < SLICES.length; i++) if (SLICES[i].id === id) return SLICES[i]; }
+  // ---- State ----
+  var state = {
+    rotation: 0, spinning: false, alt: false, result: null, stack: null,
+    slots: copySlots(DEFAULT_SLOTS, 1), nextSid: DEFAULT_SLOTS.length + 1,
+    customs: {}, nextCustom: 1,
+    dialogOpen: false, tab: 'main', custom: null, customNew: null
+  };
 
-  function render() {
-    altBtn.setAttribute('aria-pressed', alt ? 'true' : 'false');
-    SLICES.forEach(function (s) {
-      var t = document.getElementById('lbl-' + s.id);
-      if (t) t.textContent = label(s);
+  function load() {
+    try {
+      var d = JSON.parse(localStorage.getItem(STORE) || 'null');
+      if (!d || !Array.isArray(d.slots)) return;
+      var customs = d.customs && typeof d.customs === 'object' ? d.customs : {};
+      var ok = function (k) { return k === null || LIBRARY[k] || customs[k]; };
+      var slots = d.slots.filter(function (s) { return s && ok(s.key || null) && ok(s.alt || null); });
+      state.slots = copySlots(slots, 1);
+      state.nextSid = slots.length + 1;
+      state.customs = customs;
+      state.nextCustom = d.nextCustom || 1;
+      state.alt = !!d.alt;
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      localStorage.setItem(STORE, JSON.stringify({
+        slots: state.slots.map(function (s) { return { key: s.key, alt: s.alt }; }),
+        customs: state.customs, nextCustom: state.nextCustom, alt: state.alt
+      }));
+    } catch (e) {}
+  }
+
+  function entry(key) {
+    if (!key) return null;
+    var e = LIBRARY[key] || state.customs[key];
+    return e ? { key: key, title: e.title, rule: e.rule || '' } : null;
+  }
+
+  // Full recovery centred at the top; Alternate rules, Castration and Spin again
+  // and stack slotted in where they land closest to 3, 6 and 9 o'clock. Every
+  // other rule shares the rest equally, in slot order.
+  function layout(altMode) {
+    var flex = [], seen = {};
+    state.slots.forEach(function (s) {
+      var e = entry(altMode && s.alt ? s.alt : s.key);
+      if (!e || seen[e.key]) return;
+      seen[e.key] = true;
+      flex.push(e);
     });
-    rulesList.innerHTML = ORDER.map(function (id) {
-      var s = byId(id);
-      return '<li><span class="dot" style="background:' + s.bg + '"></span><p><strong></strong> ' + rule(s) + '</p></li>';
+    var pending = [
+      { key: '_altrules', title: SPECIALS.altrules.title, rule: SPECIALS.altrules.rule, c: LIGHT_C, pts: null, w: FIXED, target: 90, kind: 'narrow' },
+      { key: '_bottom', title: SPECIALS.bottom.title, rule: SPECIALS.bottom.rule, c: BOTTOM_C, pts: 6, w: THIN, target: 180, kind: 'thin' },
+      { key: STACK_KEY, title: SPECIALS.spinagain.title, rule: SPECIALS.spinagain.rule, c: LIGHT_C, pts: null, w: FIXED, target: 270, kind: 'narrow' }
+    ];
+    var fixedTotal = THIN + pending.reduce(function (a, p) { return a + p.w; }, 0);
+    var scale = flex.length ? 1 : 360 / fixedTotal;
+    var w = flex.length ? (360 - fixedTotal) / flex.length : 0;
+    var topW = THIN * scale;
+    var segs = [], a = -topW / 2, colour = 0, rim = 0;
+    segs.push({ key: '_top', title: SPECIALS.top.title, rule: SPECIALS.top.rule, c: TOP_C, pts: 7, start: a, end: a + topW, kind: 'thin' });
+    a += topW;
+    function place(p) {
+      var width = p.w * scale;
+      segs.push({ key: p.key, title: p.title, rule: p.rule, c: p.c || PAL[colour++ % PAL.length], pts: p.pts, start: a, end: a + width, kind: p.kind });
+      a += width;
+    }
+    function due(p) { return Math.abs(a + p.w / 2 - p.target) <= Math.abs(a + w + p.w / 2 - p.target); }
+    flex.forEach(function (e) {
+      while (pending.length && due(pending[0])) place(pending.shift());
+      place({ key: e.key, title: e.title, rule: e.rule, c: null, pts: RIM_CYCLE[rim++ % RIM_CYCLE.length], w: w, kind: 'normal' });
+    });
+    while (pending.length) place(pending.shift());
+    return segs;
+  }
+
+  function sliceAt(segs, angle) {
+    for (var i = 0; i < segs.length; i++) {
+      var s = segs[i], x = angle;
+      if (s.start < 0 && x >= 360 + s.start) x -= 360;
+      if (x >= s.start && x < s.end) return s;
+    }
+    return segs[0];
+  }
+
+  // ---- Wheel drawing (SVG, 684 units across) ----
+  var C = 342, R_IN = 296, R_OUT = 342;
+  function pt(angle, r) { var t = angle * Math.PI / 180; return [C + r * Math.sin(t), C - r * Math.cos(t)]; }
+  function drawWheel() {
+    var segs = layout(state.alt);
+    var out = ['<svg viewBox="0 0 684 684" role="img" aria-label="Wheel of Pooltune" font-family="IBM Plex Sans, Arial, sans-serif">'];
+    out.push('<circle cx="342" cy="342" r="342" fill="#653c76"/>');
+    segs.forEach(function (s) {
+      var p1 = pt(s.start, R_IN), p2 = pt(s.end, R_IN);
+      var large = s.end - s.start > 180 ? 1 : 0;
+      out.push('<path d="M342,342 L' + p1[0].toFixed(2) + ',' + p1[1].toFixed(2) + ' A296,296 0 ' + large + ' 1 ' + p2[0].toFixed(2) + ',' + p2[1].toFixed(2) + ' Z" fill="' + s.c.bg + '"/>');
+    });
+    segs.forEach(function (s) {
+      var mid = (s.start + s.end) / 2;
+      var fs = s.kind === 'thin' ? 14 : (s.kind === 'narrow' || s.end - s.start < 20) ? 15 : 18;
+      var est = s.title.length * fs * 0.58;
+      if (est > 205) fs = Math.max(10, 205 / (s.title.length * 0.58));
+      out.push('<text x="612" y="' + (342 + fs * 0.35).toFixed(1) + '" transform="rotate(' + (mid - 90).toFixed(3) + ' 342 342)" text-anchor="end" font-weight="700" font-size="' + fs.toFixed(1) + '" fill="' + s.c.fg + '">' + esc(s.title) + '</text>');
+      if (s.pts !== null) out.push('<text x="342" y="39" transform="rotate(' + mid.toFixed(3) + ' 342 342)" text-anchor="middle" font-weight="700" font-size="28" fill="#ffffff">' + s.pts + '</text>');
+    });
+    out.push('<circle cx="342" cy="342" r="296" fill="none" stroke="#ffffff" stroke-width="3"/>');
+    segs.forEach(function (s) {
+      var p = pt(s.start, R_OUT);
+      out.push('<line x1="342" y1="342" x2="' + p[0].toFixed(2) + '" y2="' + p[1].toFixed(2) + '" stroke="#ffffff" stroke-width="2"/>');
+    });
+    out.push('<circle cx="342" cy="342" r="341" fill="none" stroke="#ffffff" stroke-width="2"/></svg>');
+    document.getElementById('spinner').innerHTML = out.join('');
+  }
+
+  // ---- Main screen ----
+  var $ = function (id) { return document.getElementById(id); };
+  function render() {
+    drawWheel();
+    var stack = state.stack;
+    var active = !!stack;
+    var done = active && stack.target !== null && stack.items.length >= stack.target;
+    $('spin').disabled = state.spinning;
+    $('spin').textContent = state.spinning ? 'Spinning…' : (active && !done ? 'Spin again' : 'Spin');
+    $('openCustomise').disabled = state.spinning;
+    $('altToggle').setAttribute('aria-pressed', state.alt ? 'true' : 'false');
+    $('rulesHeading').textContent = state.alt ? 'Rules (alternate rules on)' : 'Rules';
+
+    var r = state.result;
+    if (!r) {
+      $('result').innerHTML = '<p>' + (state.spinning ? 'Spinning…' : 'Tap Spin.') + '</p>';
+    } else {
+      $('result').innerHTML = '<div class="top"><span class="dot" style="background:' + r.bg + '"></span><span class="name">' + esc(r.name) + '</span>' +
+        (r.pts !== null ? '<span class="pts">Rim number ' + r.pts + '</span>' : '') + '</div>' + (r.rule ? '<p>' + esc(r.rule) + '</p>' : '');
+    }
+
+    var st = $('stack');
+    if (!active) { st.hidden = true; st.innerHTML = ''; }
+    else {
+      var count = stack.items.length, title, hint;
+      if (stack.target === null) { title = 'Stack started'; hint = 'Spin again. The rim number you land on sets how many different rules to stack.'; }
+      else if (done) { title = 'Stack complete: ' + count + ' of ' + stack.target + ' rules'; hint = 'Play your shot with all of these rules. The next spin starts fresh.'; }
+      else {
+        title = 'Stack: ' + count + ' of ' + stack.target + ' rules';
+        var left = stack.target - count;
+        hint = stack.note || ('Spin again for ' + left + ' more different rule' + (left === 1 ? '' : 's') + '.');
+      }
+      if (stack.note && (stack.target === null || done)) hint = stack.note + ' ' + hint;
+      st.hidden = false;
+      st.innerHTML = '<div class="head"><h2>' + esc(title) + '</h2><button class="pill ghost" type="button" data-main="clearStack"' + (state.spinning ? ' disabled' : '') + '>Clear stack</button></div>' +
+        '<p class="hint">' + esc(hint) + '</p>' +
+        stack.items.map(function (it, i) {
+          return '<div class="item"><span class="num" aria-hidden="true" style="background:' + it.bg + ';color:' + it.fg + '">' + (i + 1) + '</span><p><strong>' + esc(it.name) + (it.rule ? ':' : '') + '</strong>' + (it.rule ? ' ' + esc(it.rule) : '') + '</p></div>';
+        }).join('');
+    }
+
+    var segs = layout(state.alt);
+    var special = function (s) { return s.key.charAt(0) === '_'; };
+    $('rulesList').innerHTML = segs.filter(function (s) { return !special(s); }).concat(segs.filter(special)).map(function (s) {
+      return '<div class="rule"><span class="dot" aria-hidden="true" style="background:' + s.c.bg + '"></span><p><strong>' + esc(s.title) + (s.rule ? ':' : '') + '</strong>' + (s.rule ? ' ' + esc(s.rule) : '') + '</p></div>';
     }).join('');
-    var names = rulesList.querySelectorAll('strong');
-    ORDER.forEach(function (id, i) { names[i].textContent = label(byId(id)) + ':'; });
-    if (last) show(last);
+  }
+
+  function land(s) {
+    var stack = state.stack;
+    state.spinning = false;
+    if (s.key === '_altrules') {
+      state.alt = !state.alt;
+      var msg = state.alt ? 'Alternate rules are now on.' : 'Alternate rules are now off.';
+      state.result = { key: s.key, bg: s.c.bg, fg: s.c.fg, pts: null, name: s.title, rule: msg };
+      if (stack) stack.note = msg + ' It doesn’t count, so spin again.';
+      save(); render(); return;
+    }
+    var hit = { key: s.key, bg: s.c.bg, fg: s.c.fg, pts: s.pts, name: s.title, rule: s.rule };
+    state.result = hit;
+    if (!stack) {
+      state.stack = s.key === STACK_KEY ? { target: null, items: [], note: '' } : null;
+    } else {
+      stack.note = '';
+      if (s.key === STACK_KEY) stack.note = 'Landed on ' + s.title + '. It doesn’t count, so spin again.';
+      else if (stack.items.some(function (it) { return it.key === s.key; })) stack.note = hit.name + ' is already in the stack, so spin again.';
+      else { if (stack.target === null) stack.target = s.pts; stack.items.push(hit); }
+    }
+    render();
   }
 
   function rnd() {
-    try { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; }
-    catch (e) { return Math.random(); }
-  }
-  function sliceAt(angle) {
-    for (var i = 0; i < SLICES.length; i++) {
-      var s = SLICES[i], a = angle;
-      if (s.s < 0 && a >= 360 + s.s) a -= 360;
-      if (a >= s.s && a < s.e) return s;
-    }
-    return SLICES[0];
-  }
-  function show(s) {
-    result.textContent = '';
-    var top = document.createElement('div'); top.className = 'top';
-    var dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = s.bg;
-    var name = document.createElement('span'); name.className = 'name'; name.textContent = label(s);
-    top.appendChild(dot); top.appendChild(name);
-    if (s.pts !== undefined && s.pts !== null) { var p = document.createElement('span'); p.className = 'pts'; p.textContent = 'Rim number ' + s.pts; top.appendChild(p); }
-    var r = document.createElement('p'); r.innerHTML = rule(s);
-    result.appendChild(top); result.appendChild(r);
+    try { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; } catch (e) { return Math.random(); }
   }
   function spin() {
-    if (spinning) return;
-    spinning = true; last = null; btn.disabled = true; wheelBtn.disabled = true;
-    result.textContent = ''; var t = document.createElement('p'); t.textContent = 'Spinning…'; result.appendChild(t);
-    rotation += 360 * (reduce ? 1 : 5) + rnd() * 360;
-    spinner.style.transition = 'transform ' + DURATION + 'ms cubic-bezier(0.12, 0.7, 0.1, 1)';
-    spinner.style.transform = 'rotate(' + rotation + 'deg)';
-    setTimeout(function () {
-      last = sliceAt((360 - (rotation % 360)) % 360);
-      show(last);
-      spinning = false; btn.disabled = false; wheelBtn.disabled = false;
-    }, DURATION + 60);
-  }
-  btn.addEventListener('click', spin);
-  wheelBtn.addEventListener('click', spin);
-  altBtn.addEventListener('click', function () {
-    alt = !alt;
-    try { localStorage.setItem('poolwheel-alt', alt ? '1' : '0'); } catch (e) {}
+    if (state.spinning) return;
+    var stack = state.stack;
+    if (stack && stack.target !== null && stack.items.length >= stack.target) state.stack = null;
+    state.rotation += 360 * (reduce ? 1 : 5) + rnd() * 360;
+    state.spinning = true; state.result = null;
+    var sp = $('spinner');
+    sp.style.transition = 'transform ' + SPIN_MS + 'ms cubic-bezier(0.12, 0.7, 0.1, 1)';
+    sp.style.transform = 'rotate(' + state.rotation + 'deg)';
     render();
+    var final = state.rotation;
+    setTimeout(function () { land(sliceAt(layout(state.alt), (360 - (final % 360)) % 360)); }, SPIN_MS + 60);
+  }
+
+  // ---- Customise dialog ----
+  function field() { return state.tab === 'alt' ? 'alt' : 'key'; }
+  function prune() {
+    var used = {};
+    state.slots.forEach(function (s) { if (s.key) used[s.key] = true; if (s.alt) used[s.alt] = true; });
+    Object.keys(state.customs).forEach(function (k) { if (!used[k]) delete state.customs[k]; });
+  }
+  function dropNew() {
+    var d = state.customNew;
+    if (d) state.slots = state.slots.filter(function (s) { return s.sid !== d || s.key || s.alt; });
+    state.custom = null; state.customNew = null;
+  }
+  function slotBy(sid) { return state.slots.filter(function (s) { return s.sid === sid; })[0]; }
+  function indexOf(sid) { return state.slots.findIndex(function (s) { return s.sid === sid; }); }
+  function swap(arr, i, j) { var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+
+  function renderDialog(focusInput) {
+    var tab = state.tab, f = field();
+    var segByKey = {};
+    layout(tab === 'alt').forEach(function (s) { segByKey[s.key] = s; });
+    var rows = state.slots.map(function (slot, i) {
+      var n = i + 1;
+      var own = entry(slot[f]);
+      var other = entry(f === 'alt' ? slot.key : slot.alt);
+      var editing = state.custom && state.custom.sid === slot.sid;
+      var sub = '';
+      if (f === 'key' && other) sub = 'Alternate: ' + other.title + (own ? '' : ' (only while alternate rules are on)');
+      if (f === 'alt' && other) sub = (own ? 'Instead of ' : 'Keeps ') + other.title;
+      if (f === 'alt' && own && !other) sub = 'Only on the wheel while alternate rules are on';
+      var c = own && segByKey[own.key] ? segByKey[own.key].c : EMPTY_C;
+      var what = f === 'alt' ? 'the alternate in slot ' : 'slot ';
+      var h = '<div class="slot" data-sid="' + slot.sid + '">' +
+        '<span style="display:flex"><button class="arrow ghost" type="button" data-act="up" aria-label="Move ' + what + n + ' up"' + (i === 0 ? ' disabled' : '') + '>' + icon('up') + '</button>' +
+        '<button class="arrow ghost" type="button" data-act="down" aria-label="Move ' + what + n + ' down"' + (i === state.slots.length - 1 ? ' disabled' : '') + '>' + icon('down') + '</button></span>' +
+        '<span class="badge" aria-hidden="true" style="background:' + c.bg + ';color:' + c.fg + '">' + n + '</span>';
+      if (editing) {
+        h += '<label class="sr" for="customInput">Custom rule title</label><input id="customInput" type="text" placeholder="Type a rule title" autocomplete="off">' +
+          '<button class="icon ghost" type="button" data-act="saveCustom" aria-label="Save custom rule" disabled>' + icon('tick') + '</button>' +
+          '<button class="icon ghost muted" type="button" data-act="cancelCustom" aria-label="Cancel custom rule">' + icon('x') + '</button>';
+      } else if (own) {
+        h += '<span class="text"><span class="title">' + esc(own.title) + '</span>' + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</span>' +
+          '<button class="icon ghost" type="button" data-act="reverse" aria-label="' + esc(f === 'alt' ? 'Swap ' + own.title + ' back into the rules' : 'Swap ' + own.title + ' into the alternate rules') + '">' + icon('reverse') + '</button>' +
+          '<button class="icon ghost muted" type="button" data-act="clear" aria-label="' + esc('Clear ' + own.title + ' from slot ' + n) + '">' + icon('x') + '</button>';
+      } else {
+        h += '<span class="text"><span class="title empty">' + (f === 'alt' ? 'No alternate' : 'Empty slot') + '</span>' + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</span>' +
+          '<button class="icon ghost" type="button" data-act="startCustom" aria-label="' + (f === 'alt' ? 'Write a custom alternate for slot ' : 'Write a custom rule for slot ') + n + '">' + icon('tick') + '</button>' +
+          (f === 'key' ? '<button class="icon ghost muted" type="button" data-act="remove" aria-label="Remove slot ' + n + '">' + icon('x') + '</button>' : '');
+      }
+      return h + '</div>';
+    }).join('');
+
+    var used = {};
+    state.slots.forEach(function (s) { if (s.key) used[s.key] = true; if (s.alt) used[s.alt] = true; });
+    var avail = Object.keys(LIBRARY).filter(function (k) { return !used[k]; });
+    var free = state.slots.some(function (s) { return !s[f]; });
+    var availHint = !avail.length ? 'Every rule is in use. Use Custom rule to write a new one.'
+      : tab === 'alt' ? (free ? 'Press + to make a rule the alternate for the next slot without one.' : 'Press + to add a rule as an alternate. It gets a new slot of its own.')
+      : (free ? 'Press + to put a rule in the next empty slot.' : 'Press + to add a rule. It gets a new slot of its own.');
+
+    $('dialog').innerHTML =
+      '<div class="head"><h2 id="customise-title">Customise rules</h2><button class="icon ghost muted" type="button" data-act="close" aria-label="Close">' + icon('x') + '</button></div>' +
+      '<div class="tabs" role="tablist" aria-label="Rule sets">' +
+        '<button class="tab" role="tab" type="button" data-act="tabMain" aria-selected="' + (tab === 'main') + '">Rules</button>' +
+        '<button class="tab" role="tab" type="button" data-act="tabAlt" aria-selected="' + (tab === 'alt') + '">Alternate rules</button></div>' +
+      '<div role="tabpanel" class="slots"><p class="hint">' + (tab === 'alt'
+        ? 'When alternate rules are on, each slot’s alternate replaces its rule. Slots with no alternate keep their rule. The arrows and Shuffle move only the alternates.'
+        : 'Full recovery, Castration, Spin again and stack and Alternate rules always stay on the wheel. Empty slots don’t appear on it.') + '</p>' + rows +
+        '<div class="row-buttons"><button class="pill ghost" type="button" data-act="addCustom">' + icon('plus') + 'Custom rule</button>' +
+        '<button class="pill ghost" type="button" data-act="shuffle">' + icon('shuffle') + 'Shuffle</button>' +
+        '<button class="pill ghost" type="button" data-act="reset">' + icon('reset') + 'Reset</button></div></div>' +
+      '<div class="avail-section"><h3>Available rules</h3><p class="hint">' + availHint + '</p><div class="avail">' +
+        avail.map(function (k) {
+          var e = LIBRARY[k];
+          return '<div class="av"><span class="text"><span class="title">' + esc(e.title) + '</span><span class="desc">' + esc(e.rule) + '</span></span>' +
+            '<button class="icon ghost" type="button" data-act="add" data-key="' + k + '" aria-label="' + esc('Add ' + e.title + (tab === 'alt' ? ' as an alternate' : ' to the wheel')) + '">' + icon('plus') + '</button></div>';
+        }).join('') + '</div></div>' +
+      '<button class="primary" type="button" data-act="close">Done</button>';
+
+    var input = $('customInput');
+    if (input) {
+      var saveBtn = input.parentNode.querySelector('[data-act="saveCustom"]');
+      input.addEventListener('input', function () { saveBtn.disabled = !input.value.trim(); });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); act('saveCustom'); }
+        else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); act('cancelCustom'); }
+      });
+      if (focusInput) input.focus();
+    }
+  }
+
+  function openDialog() {
+    state.dialogOpen = true; state.custom = null; state.customNew = null;
+    $('overlay').hidden = false; document.body.classList.add('locked');
+    renderDialog(false);
+    var first = $('dialog').querySelector('button'); if (first) first.focus();
+  }
+  function closeDialog() {
+    dropNew(); prune(); save();
+    state.dialogOpen = false;
+    $('overlay').hidden = true; document.body.classList.remove('locked');
+    render();
+    $('openCustomise').focus();
+  }
+
+  function act(name, sid, key) {
+    var f = field(), i, slot, t;
+    switch (name) {
+      case 'close': closeDialog(); return;
+      case 'tabMain': dropNew(); state.tab = 'main'; break;
+      case 'tabAlt': dropNew(); state.tab = 'alt'; break;
+      case 'up': case 'down':
+        i = indexOf(sid); var j = i + (name === 'up' ? -1 : 1);
+        if (i < 0 || j < 0 || j >= state.slots.length) return;
+        if (f === 'alt') { t = state.slots[i].alt; state.slots[i].alt = state.slots[j].alt; state.slots[j].alt = t; }
+        else swap(state.slots, i, j);
+        break;
+      case 'reverse': slot = slotBy(sid); t = slot.key; slot.key = slot.alt; slot.alt = t; break;
+      case 'clear': slot = slotBy(sid); slot[f] = null; prune(); break;
+      case 'remove': state.slots = state.slots.filter(function (s) { return s.sid !== sid; }); dropNew(); prune(); break;
+      case 'startCustom': dropNew(); state.custom = { sid: sid, field: f }; save(); renderDialog(true); render(); return;
+      case 'cancelCustom': dropNew(); break;
+      case 'saveCustom':
+        var input = $('customInput'); var title = input ? input.value.trim() : '';
+        if (!title || !state.custom) return;
+        var k = 'custom' + state.nextCustom++;
+        state.customs[k] = { title: title, rule: '' };
+        slot = slotBy(state.custom.sid); if (slot) slot[state.custom.field] = k;
+        state.custom = null; state.customNew = null;
+        break;
+      case 'addCustom':
+        dropNew();
+        var freeSlot = f === 'alt' ? state.slots.filter(function (s) { return !s.alt; })[0] : null;
+        if (freeSlot) state.custom = { sid: freeSlot.sid, field: f };
+        else { var nsid = state.nextSid++; state.slots.push({ sid: nsid, key: null, alt: null }); state.custom = { sid: nsid, field: f }; state.customNew = nsid; }
+        renderDialog(true); render(); return;
+      case 'shuffle':
+        if (f === 'alt') {
+          var alts = state.slots.map(function (s) { return s.alt; });
+          for (i = alts.length - 1; i > 0; i--) swap(alts, i, Math.floor(Math.random() * (i + 1)));
+          state.slots.forEach(function (s, n) { s.alt = alts[n]; });
+        } else {
+          for (i = state.slots.length - 1; i > 0; i--) swap(state.slots, i, Math.floor(Math.random() * (i + 1)));
+        }
+        break;
+      case 'reset':
+        state.slots = copySlots(DEFAULT_SLOTS, state.nextSid); state.nextSid += DEFAULT_SLOTS.length;
+        state.customs = {}; state.custom = null; state.customNew = null; state.result = null; state.stack = null;
+        break;
+      case 'add':
+        var empty = state.slots.filter(function (s) { return !s[f]; })[0];
+        if (empty) empty[f] = key;
+        else { var s2 = { sid: state.nextSid++, key: null, alt: null }; s2[f] = key; state.slots.push(s2); }
+        break;
+      default: return;
+    }
+    save(); renderDialog(false); render();
+  }
+
+  $('dialog').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]');
+    if (!b || b.disabled) return;
+    var row = b.closest('[data-sid]');
+    act(b.getAttribute('data-act'), row ? Number(row.getAttribute('data-sid')) : null, b.getAttribute('data-key'));
   });
+  $('dialog').addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closeDialog(); } });
+  $('overlay').addEventListener('click', function (e) { if (e.target === $('overlay')) closeDialog(); });
+
+  $('spin').addEventListener('click', spin);
+  $('altToggle').addEventListener('click', function () { state.alt = !state.alt; state.result = null; save(); render(); });
+  $('openCustomise').addEventListener('click', openDialog);
+  document.querySelector('main').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-main="clearStack"]');
+    if (b && !b.disabled) { state.stack = null; render(); }
+  });
+
+  load();
   render();
 })();
 </script>

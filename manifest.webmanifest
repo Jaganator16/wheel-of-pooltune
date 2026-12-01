@@ -1,6 +1,6 @@
 {
-  "name": "Pool wheel",
-  "short_name": "Pool wheel",
+  "name": "Wheel of Pooltune",
+  "short_name": "Pooltune",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
