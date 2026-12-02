@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;background:#fff;color:#695267;font-family:"IBM Plex Sans",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;margin:0;background:#fff;color:#695267;font-family:"IBM Plex Sans",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body.locked{overflow:hidden}
 main{max-width:480px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:20px}
 h1{margin:0;font-size:26px;line-height:1.2;font-weight:700;color:#653c76;text-align:center}
@@ -27,7 +27,7 @@ button:active:not(:disabled){transform:scale(.98)}
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #79cadb}
 .stage{position:relative;width:100%;max-width:440px;margin:0 auto;padding-top:14px}
-.wheel-wrap{position:relative;width:100%;aspect-ratio:1/1}
+.wheel-wrap{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;border-radius:50%}
 .spinner{width:100%;height:100%;transform:rotate(0deg);will-change:transform}
 .spinner svg{width:100%;height:100%;display:block}
 .pointer{position:absolute;left:50%;top:0;width:0;height:0;margin-left:-15px;border-left:15px solid transparent;border-right:15px solid transparent;border-top:28px solid #2f407f;filter:drop-shadow(0 2px 3px rgba(101,60,118,.35));z-index:2;pointer-events:none}
@@ -274,7 +274,7 @@ strong{color:#653c76}
       var est = s.title.length * fs * 0.58;
       if (est > 205) fs = Math.max(10, 205 / (s.title.length * 0.58));
       out.push('<text x="612" y="' + (342 + fs * 0.35).toFixed(1) + '" transform="rotate(' + (mid - 90).toFixed(3) + ' 342 342)" text-anchor="end" font-weight="700" font-size="' + fs.toFixed(1) + '" fill="' + s.c.fg + '">' + esc(s.title) + '</text>');
-      if (s.pts !== null) out.push('<text x="342" y="39" transform="rotate(' + mid.toFixed(3) + ' 342 342)" text-anchor="middle" font-weight="700" font-size="28" fill="#ffffff">' + s.pts + '</text>');
+      if (s.pts !== null) out.push('<text x="342" y="33" transform="rotate(' + mid.toFixed(3) + ' 342 342)" text-anchor="middle" font-weight="700" font-size="28" fill="#ffffff">' + s.pts + '</text>');
     });
     out.push('<circle cx="342" cy="342" r="296" fill="none" stroke="#ffffff" stroke-width="3"/>');
     segs.forEach(function (s) {
