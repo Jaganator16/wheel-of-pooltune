@@ -119,10 +119,10 @@ strong{color:#653c76}
 
 <script>
 (function () {
-  var LIBRARY = {"backwards": {"title": "Backwards pool", "rule": "Your colours become the cue ball. Strike one of your colours instead of the white; it must hit the white before anything is potted."}, "nochalk": {"title": "No chalk", "rule": "No chalking. Polish your tip instead. Opponent may help"}, "fullpower": {"title": "FULL POWER", "rule": "Hit the cue ball as hard as you can. Holding back is a foul."}, "opposite": {"title": "Opposite hand", "rule": "Play with your other hand."}, "resurrection": {"title": "Resurrection", "rule": "Before your shot, your opponent puts one of your potted balls back on the table, anywhere they like."}, "swap": {"title": "Swap sides", "rule": "Swap colours with your opponent. If you were reds, you’re now yellows."}, "onehanded": {"title": "One handed", "rule": "No bridge hand."}, "cueball": {"title": "± Cue ball", "rule": "Place an extra cue ball anywhere behind the baulk line. If there are already two on the table, your opponent removes one."}, "snookered": {"title": "Snookered", "rule": "Your opponent can move any ball on the table, as long as it leaves you snookered."}, "pyramid": {"title": "Pyramid", "rule": "The white must go in, whether or not you pot; if it doesn't, it's a foul. If the white goes in and you pot, place it anywhere for your next shot. If the white goes in but you don't pot, it goes on the black spot and it's your opponent's turn."}, "clock": {"title": "Spin on the clock", "rule": "Look at a clock, strike the cue ball wherever the second hand is pointing, as if the ball were the clock face."}, "misc": {"title": "Miscellaneous cue", "rule": "Use a random object, assigned to you by your opponent, as your cue."}, "substitution": {"title": "Substitution", "rule": "Choose someone nearby to take your shot for you."}};
-  var SPECIALS = {"top": {"title": "Full recovery", "rule": "All your balls go back on the table, spaced evenly along the long centre line."}, "bottom": {"title": "Castration", "rule": "All your balls come off the table. You’re now on the 8 ball."}, "altrules": {"title": "Alternate rules", "rule": "Switches alternate rules on or off."}, "spinagain": {"title": "Spin again and stack", "rule": "Spin again. The number on the rim where your first re-spin lands is how many different rules you need applied. All rules stack."}};
+  var LIBRARY = {"backwards": {"title": "Backwards pool", "rule": "Your colours become the cue ball. Strike one of your colours instead of the white; it must hit the white before anything is potted."}, "nochalk": {"title": "No chalk", "rule": "No chalking. Polish your tip instead. Opponent may help"}, "fullpower": {"title": "FULL POWER", "rule": "Hit the cue ball as hard as you can. Holding back is a foul."}, "opposite": {"title": "Opposite hand", "rule": "Play with your other hand."}, "resurrection": {"title": "Resurrection", "rule": "Before your shot, your opponent puts one of your potted balls back on the table, anywhere they like."}, "swap": {"title": "Swap sides", "rule": "Swap colours with your opponent. If you were reds, you’re now yellows."}, "onehanded": {"title": "One handed", "rule": "No bridge hand."}, "cueball": {"title": "± Cue ball", "rule": "Place an extra cue ball anywhere behind the baulk line. If there are already two on the table, your opponent removes one."}, "snookered": {"title": "Snookered", "rule": "Your opponent can move any ball on the table, as long as it leaves you snookered."}, "pyramid": {"title": "Pyramid", "rule": "The white must go in, whether or not you pot; if it doesn't, it's a foul. If the white goes in and you pot, place it anywhere for your next shot. If the white goes in but you don't pot, it goes on the black spot and it's your opponent's turn."}, "clock": {"title": "Spin on the clock", "rule": "Look at a clock, strike the cue ball wherever the second hand is pointing, as if the ball were the clock face."}, "misc": {"title": "Miscellaneous cue", "rule": "Use a random object, assigned to you by your opponent, as your cue."}, "substitution": {"title": "Substitution", "rule": "Choose someone nearby to take your shot for you."}, "baulkcushion": {"title": "Baulk cushion", "rule": "The cue ball must hit the baulk cushion."}, "middlepockets": {"title": "Middle pockets", "rule": "You can only pot into the middle pockets."}, "baulkpockets": {"title": "Baulk pockets", "rule": "You can only pot into the baulk pockets."}, "packpockets": {"title": "Pack pockets", "rule": "You can only pot into the pack pockets."}, "packcushion": {"title": "Pack cushion", "rule": "The cue ball must hit the pack cushion, at the opposite end to baulk."}, "nocushion": {"title": "No cushion", "rule": "No ball can touch a cushion."}, "snookeropp": {"title": "Snooker opponent", "rule": "You must leave your opponent snookered."}};
+  var SPECIALS = {"top": {"title": "Full recovery", "rule": "All your balls go back on the table, spaced evenly along the long centre line."}, "bottom": {"title": "Castration", "rule": "All your balls come off the table. You’re now on the 8 ball."}, "altrules": {"title": "Alternate rules", "rule": "Toggles alternate rules. Spin again."}, "spinagain": {"title": "Spin again and stack", "rule": "Spin again. The number on the rim where your first re-spin lands is how many different rules you need applied. All rules stack."}};
   // Default rule set: what's restored by Reset.
-  var DEFAULT_SLOTS = [{"key": "backwards", "alt": null}, {"key": "nochalk", "alt": "misc"}, {"key": "fullpower", "alt": null}, {"key": "opposite", "alt": null}, {"key": "resurrection", "alt": null}, {"key": "swap", "alt": null}, {"key": "onehanded", "alt": null}, {"key": "cueball", "alt": null}, {"key": "snookered", "alt": null}, {"key": "pyramid", "alt": null}, {"key": "clock", "alt": "substitution"}];
+  var DEFAULT_SLOTS = {"main": ["backwards", "nochalk", "fullpower", "opposite", "resurrection", "swap", "onehanded", "cueball", "snookered", "substitution", "clock", "misc"], "alts": ["nocushion", "middlepockets", "baulkcushion", "baulkpockets", "packpockets", "packcushion", "snookeropp", "pyramid"]};
   var STACK_KEY = 'spinagain';
   var THIN = 8;           // Full recovery, Castration
   var FIXED = 172 / 12;   // Spin again and stack, Alternate rules
@@ -135,7 +135,7 @@ strong{color:#653c76}
   var BOTTOM_C = { bg: '#d4af37', fg: '#111111' };
   var LIGHT_C = { bg: '#f6f6f6', fg: '#653c76' };
   var EMPTY_C = { bg: '#ECEEF1', fg: '#695267' };
-  var STORE = 'pooltune-v2';
+  var STORE = 'pooltune-v3';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SPIN_MS = reduce ? 1200 : 5000;
 
@@ -155,27 +155,34 @@ strong{color:#653c76}
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  function copySlots(list, start) {
-    return list.map(function (s, i) { return { sid: start + i, key: s.key || null, alt: s.alt || null }; });
-  }
+  // Two independent lists. main = the rules; alts = the alternate rules. They
+  // pair up by position: a blank alternate keeps the rule in the same spot, and
+  // the alternate list can be longer (extra slices) or shorter (fewer slices).
+  function cell(key) { return { id: nextId++, key: key || null }; }
+  var nextId = 1;
 
   // ---- State ----
   var state = {
     rotation: 0, spinning: false, alt: false, result: null, stack: null,
-    slots: copySlots(DEFAULT_SLOTS, 1), nextSid: DEFAULT_SLOTS.length + 1,
-    customs: {}, nextCustom: 1,
-    dialogOpen: false, tab: 'main', custom: null, customNew: null
+    main: [], alts: [], customs: {}, nextCustom: 1,
+    dialogOpen: false, tab: 'main', custom: null, customNew: null // custom = { id, list }
   };
+  function setDefaults() {
+    state.main = DEFAULT_SLOTS.main.map(cell);
+    state.alts = DEFAULT_SLOTS.alts.map(cell);
+    state.customs = {};
+  }
+  setDefaults();
 
   function load() {
     try {
       var d = JSON.parse(localStorage.getItem(STORE) || 'null');
-      if (!d || !Array.isArray(d.slots)) return;
+      if (!d || !Array.isArray(d.main) || !Array.isArray(d.alts)) return;
       var customs = d.customs && typeof d.customs === 'object' ? d.customs : {};
       var ok = function (k) { return k === null || LIBRARY[k] || customs[k]; };
-      var slots = d.slots.filter(function (s) { return s && ok(s.key || null) && ok(s.alt || null); });
-      state.slots = copySlots(slots, 1);
-      state.nextSid = slots.length + 1;
+      if (!d.main.every(ok) || !d.alts.every(ok)) return;
+      state.main = d.main.map(cell);
+      state.alts = d.alts.map(cell);
       state.customs = customs;
       state.nextCustom = d.nextCustom || 1;
       state.alt = !!d.alt;
@@ -184,7 +191,8 @@ strong{color:#653c76}
   function save() {
     try {
       localStorage.setItem(STORE, JSON.stringify({
-        slots: state.slots.map(function (s) { return { key: s.key, alt: s.alt }; }),
+        main: state.main.map(function (c) { return c.key; }),
+        alts: state.alts.map(function (c) { return c.key; }),
         customs: state.customs, nextCustom: state.nextCustom, alt: state.alt
       }));
     } catch (e) {}
@@ -196,13 +204,19 @@ strong{color:#653c76}
     return e ? { key: key, title: e.title, rule: e.rule || '' } : null;
   }
 
+  // Keys on the wheel, in order, for the normal or alternate rules.
+  function activeKeys(altMode) {
+    if (!altMode) return state.main.map(function (c) { return c.key; });
+    return state.alts.map(function (c, i) { return c.key || (state.main[i] ? state.main[i].key : null); });
+  }
+
   // Full recovery centred at the top; Alternate rules, Castration and Spin again
   // and stack slotted in where they land closest to 3, 6 and 9 o'clock. Every
-  // other rule shares the rest equally, in slot order.
+  // other rule shares the rest equally, in list order.
   function layout(altMode) {
     var flex = [], seen = {};
-    state.slots.forEach(function (s) {
-      var e = entry(altMode && s.alt ? s.alt : s.key);
+    activeKeys(altMode).forEach(function (k) {
+      var e = entry(k);
       if (!e || seen[e.key]) return;
       seen[e.key] = true;
       flex.push(e);
@@ -313,8 +327,10 @@ strong{color:#653c76}
     }
 
     var segs = layout(state.alt);
-    var special = function (s) { return s.key.charAt(0) === '_'; };
-    $('rulesList').innerHTML = segs.filter(function (s) { return !special(s); }).concat(segs.filter(special)).map(function (s) {
+    // Rules in wheel order, then the fixed slices always last in this order.
+    var LAST = ['spinagain', '_altrules', '_bottom', '_top'];
+    var byKey = {}; segs.forEach(function (s) { byKey[s.key] = s; });
+    $('rulesList').innerHTML = segs.filter(function (s) { return LAST.indexOf(s.key) < 0; }).concat(LAST.map(function (k) { return byKey[k]; }).filter(Boolean)).map(function (s) {
       return '<div class="rule"><span class="dot" aria-hidden="true" style="background:' + s.c.bg + '"></span><p><strong>' + esc(s.title) + (s.rule ? ':' : '') + '</strong>' + (s.rule ? ' ' + esc(s.rule) : '') + '</p></div>';
     }).join('');
   }
@@ -326,8 +342,10 @@ strong{color:#653c76}
       state.alt = !state.alt;
       var msg = state.alt ? 'Alternate rules are now on.' : 'Alternate rules are now off.';
       state.result = { key: s.key, bg: s.c.bg, fg: s.c.fg, pts: null, name: s.title, rule: msg };
-      if (stack) stack.note = msg + ' It doesn’t count, so spin again.';
-      save(); render(); return;
+      if (stack) stack.note = msg + ' It doesn’t count.';
+      save();
+      startAutoSpin(msg);
+      return;
     }
     var hit = { key: s.key, bg: s.c.bg, fg: s.c.fg, pts: s.pts, name: s.title, rule: s.rule };
     state.result = hit;
@@ -345,7 +363,24 @@ strong{color:#653c76}
   function rnd() {
     try { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; } catch (e) { return Math.random(); }
   }
+  // After landing on Alternate rules, spin again by itself after 3 seconds.
+  var autoTimer = null;
+  function stopAutoSpin() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+  function startAutoSpin(msg) {
+    stopAutoSpin();
+    var left = 3;
+    var show = function () { state.result.rule = msg + ' Spinning again in ' + left + '…'; render(); };
+    show();
+    autoTimer = setInterval(function () {
+      left--;
+      if (left > 0) { show(); return; }
+      stopAutoSpin();
+      if (!state.dialogOpen) spin();
+    }, 1000);
+  }
+
   function spin() {
+    stopAutoSpin();
     if (state.spinning) return;
     var stack = state.stack;
     if (stack && stack.target !== null && stack.items.length >= stack.target) state.stack = null;
@@ -360,80 +395,91 @@ strong{color:#653c76}
   }
 
   // ---- Customise dialog ----
-  function field() { return state.tab === 'alt' ? 'alt' : 'key'; }
+  function list() { return state.tab === 'alt' ? state.alts : state.main; }
   function prune() {
     var used = {};
-    state.slots.forEach(function (s) { if (s.key) used[s.key] = true; if (s.alt) used[s.alt] = true; });
+    state.main.concat(state.alts).forEach(function (c) { if (c.key) used[c.key] = true; });
     Object.keys(state.customs).forEach(function (k) { if (!used[k]) delete state.customs[k]; });
   }
   function dropNew() {
     var d = state.customNew;
-    if (d) state.slots = state.slots.filter(function (s) { return s.sid !== d || s.key || s.alt; });
+    if (d) { state.main = state.main.filter(function (c) { return c.id !== d || c.key; }); state.alts = state.alts.filter(function (c) { return c.id !== d || c.key; }); }
     state.custom = null; state.customNew = null;
   }
-  function slotBy(sid) { return state.slots.filter(function (s) { return s.sid === sid; })[0]; }
-  function indexOf(sid) { return state.slots.findIndex(function (s) { return s.sid === sid; }); }
   function swap(arr, i, j) { var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+  function shuffle(arr) { for (var i = arr.length - 1; i > 0; i--) swap(arr, i, Math.floor(Math.random() * (i + 1))); }
 
   function renderDialog(focusInput) {
-    var tab = state.tab, f = field();
+    var tab = state.tab, alt = tab === 'alt', items = list();
     var segByKey = {};
-    layout(tab === 'alt').forEach(function (s) { segByKey[s.key] = s; });
-    var rows = state.slots.map(function (slot, i) {
+    layout(alt).forEach(function (s) { segByKey[s.key] = s; });
+    var rows = items.map(function (c, i) {
       var n = i + 1;
-      var own = entry(slot[f]);
-      var other = entry(f === 'alt' ? slot.key : slot.alt);
-      var editing = state.custom && state.custom.sid === slot.sid;
-      var sub = '';
-      if (f === 'key' && other) sub = 'Alternate: ' + other.title + (own ? '' : ' (only while alternate rules are on)');
-      if (f === 'alt' && other) sub = (own ? 'Instead of ' : 'Keeps ') + other.title;
-      if (f === 'alt' && own && !other) sub = 'Only on the wheel while alternate rules are on';
-      var c = own && segByKey[own.key] ? segByKey[own.key].c : EMPTY_C;
-      var what = f === 'alt' ? 'the alternate in slot ' : 'slot ';
-      var h = '<div class="slot" data-sid="' + slot.sid + '">' +
+      var own = entry(c.key);
+      var mainHere = state.main[i] ? entry(state.main[i].key) : null;
+      var altHere = state.alts[i] ? entry(state.alts[i].key) : null;
+      var editing = state.custom && state.custom.id === c.id;
+      var sub = '', shown = own;
+      if (!alt) {
+        if (i >= state.alts.length) sub = 'Left off while alternate rules are on';
+        else if (altHere) sub = 'Alternate: ' + altHere.title;
+      } else if (own) {
+        sub = mainHere ? 'Instead of ' + mainHere.title : 'Extra slice, only while alternate rules are on';
+      } else {
+        sub = mainHere ? 'Keeps ' + mainHere.title : 'Nothing to keep here';
+        shown = null;
+      }
+      var colourKey = own ? own.key : (alt && mainHere ? mainHere.key : null);
+      var col = colourKey && segByKey[colourKey] ? segByKey[colourKey].c : EMPTY_C;
+      var what = alt ? 'alternate ' : 'rule ';
+      var subHtml = sub ? '<span class="sub">' + esc(sub) + '</span>' : '';
+      var h = '<div class="slot" data-sid="' + i + '">' +
         '<span style="display:flex"><button class="arrow ghost" type="button" data-act="up" aria-label="Move ' + what + n + ' up"' + (i === 0 ? ' disabled' : '') + '>' + icon('up') + '</button>' +
-        '<button class="arrow ghost" type="button" data-act="down" aria-label="Move ' + what + n + ' down"' + (i === state.slots.length - 1 ? ' disabled' : '') + '>' + icon('down') + '</button></span>' +
-        '<span class="badge" aria-hidden="true" style="background:' + c.bg + ';color:' + c.fg + '">' + n + '</span>';
+        '<button class="arrow ghost" type="button" data-act="down" aria-label="Move ' + what + n + ' down"' + (i === items.length - 1 ? ' disabled' : '') + '>' + icon('down') + '</button></span>' +
+        '<span class="badge" aria-hidden="true" style="background:' + col.bg + ';color:' + col.fg + '">' + n + '</span>';
+      var canReverse = alt ? !!state.main[i] : true;
       if (editing) {
         h += '<label class="sr" for="customInput">Custom rule title</label><input id="customInput" type="text" placeholder="Type a rule title" autocomplete="off">' +
           '<button class="icon ghost" type="button" data-act="saveCustom" aria-label="Save custom rule" disabled>' + icon('tick') + '</button>' +
           '<button class="icon ghost muted" type="button" data-act="cancelCustom" aria-label="Cancel custom rule">' + icon('x') + '</button>';
-      } else if (own) {
-        h += '<span class="text"><span class="title">' + esc(own.title) + '</span>' + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</span>' +
-          '<button class="icon ghost" type="button" data-act="reverse" aria-label="' + esc(f === 'alt' ? 'Swap ' + own.title + ' back into the rules' : 'Swap ' + own.title + ' into the alternate rules') + '">' + icon('reverse') + '</button>' +
-          '<button class="icon ghost muted" type="button" data-act="clear" aria-label="' + esc('Clear ' + own.title + ' from slot ' + n) + '">' + icon('x') + '</button>';
+      } else if (shown) {
+        h += '<span class="text"><span class="title">' + esc(own.title) + '</span>' + subHtml + '</span>' +
+          '<button class="icon ghost" type="button" data-act="reverse" aria-label="' + esc(alt ? 'Swap ' + own.title + ' with the rule in slot ' + n : 'Swap ' + own.title + ' with alternate ' + n) + '"' + (canReverse ? '' : ' disabled') + '>' + icon('reverse') + '</button>' +
+          '<button class="icon ghost muted" type="button" data-act="clear" aria-label="' + esc('Clear ' + own.title) + '">' + icon('x') + '</button>';
       } else {
-        h += '<span class="text"><span class="title empty">' + (f === 'alt' ? 'No alternate' : 'Empty slot') + '</span>' + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</span>' +
-          '<button class="icon ghost" type="button" data-act="startCustom" aria-label="' + (f === 'alt' ? 'Write a custom alternate for slot ' : 'Write a custom rule for slot ') + n + '">' + icon('tick') + '</button>' +
-          (f === 'key' ? '<button class="icon ghost muted" type="button" data-act="remove" aria-label="Remove slot ' + n + '">' + icon('x') + '</button>' : '');
+        h += '<span class="text"><span class="title empty">' + (alt ? 'Blank' : 'Empty slot') + '</span>' + subHtml + '</span>' +
+          '<button class="icon ghost" type="button" data-act="startCustom" aria-label="' + (alt ? 'Write a custom alternate in slot ' : 'Write a custom rule in slot ') + n + '">' + icon('tick') + '</button>' +
+          '<button class="icon ghost muted" type="button" data-act="remove" aria-label="' + (alt ? 'Remove alternate slot ' : 'Remove slot ') + n + '">' + icon('x') + '</button>';
       }
       return h + '</div>';
     }).join('');
 
     var used = {};
-    state.slots.forEach(function (s) { if (s.key) used[s.key] = true; if (s.alt) used[s.alt] = true; });
+    state.main.concat(state.alts).forEach(function (c) { if (c.key) used[c.key] = true; });
     var avail = Object.keys(LIBRARY).filter(function (k) { return !used[k]; });
-    var free = state.slots.some(function (s) { return !s[f]; });
+    var free = items.some(function (c) { return !c.key; });
+    var canBlank = alt && state.alts.length < state.main.length;
     var availHint = !avail.length ? 'Every rule is in use. Use Custom rule to write a new one.'
-      : tab === 'alt' ? (free ? 'Press + to make a rule the alternate for the next slot without one.' : 'Press + to add a rule as an alternate. It gets a new slot of its own.')
-      : (free ? 'Press + to put a rule in the next empty slot.' : 'Press + to add a rule. It gets a new slot of its own.');
+      : alt ? (free ? 'Press + to fill the first blank with a rule.' : 'Press + to add a rule as an extra alternate slice.')
+      : (free ? 'Press + to put a rule in the first empty slot.' : 'Press + to add a rule. It gets a new slot of its own.');
 
     $('dialog').innerHTML =
       '<div class="head"><h2 id="customise-title">Customise rules</h2><button class="icon ghost muted" type="button" data-act="close" aria-label="Close">' + icon('x') + '</button></div>' +
       '<div class="tabs" role="tablist" aria-label="Rule sets">' +
-        '<button class="tab" role="tab" type="button" data-act="tabMain" aria-selected="' + (tab === 'main') + '">Rules</button>' +
-        '<button class="tab" role="tab" type="button" data-act="tabAlt" aria-selected="' + (tab === 'alt') + '">Alternate rules</button></div>' +
-      '<div role="tabpanel" class="slots"><p class="hint">' + (tab === 'alt'
-        ? 'When alternate rules are on, each slot’s alternate replaces its rule. Slots with no alternate keep their rule. The arrows and Shuffle move only the alternates.'
+        '<button class="tab" role="tab" type="button" data-act="tabMain" aria-selected="' + !alt + '">Rules</button>' +
+        '<button class="tab" role="tab" type="button" data-act="tabAlt" aria-selected="' + alt + '">Alternate rules</button></div>' +
+      '<div role="tabpanel" class="slots"><p class="hint">' + (alt
+        ? 'When alternate rules are on, the wheel uses this list instead. A blank keeps the rule in the same spot on the Rules tab. Rules past the end of this list are left off; extra alternates add slices.'
         : 'Full recovery, Castration, Spin again and stack and Alternate rules always stay on the wheel. Empty slots don’t appear on it.') + '</p>' + rows +
         '<div class="row-buttons"><button class="pill ghost" type="button" data-act="addCustom">' + icon('plus') + 'Custom rule</button>' +
+        (alt ? '<button class="pill ghost" type="button" data-act="addBlank"' + (canBlank ? '' : ' disabled') + '>' + icon('plus') + 'Blank</button>' : '') +
         '<button class="pill ghost" type="button" data-act="shuffle">' + icon('shuffle') + 'Shuffle</button>' +
         '<button class="pill ghost" type="button" data-act="reset">' + icon('reset') + 'Reset</button></div></div>' +
       '<div class="avail-section"><h3>Available rules</h3><p class="hint">' + availHint + '</p><div class="avail">' +
         avail.map(function (k) {
           var e = LIBRARY[k];
-          return '<div class="av"><span class="text"><span class="title">' + esc(e.title) + '</span><span class="desc">' + esc(e.rule) + '</span></span>' +
-            '<button class="icon ghost" type="button" data-act="add" data-key="' + k + '" aria-label="' + esc('Add ' + e.title + (tab === 'alt' ? ' as an alternate' : ' to the wheel')) + '">' + icon('plus') + '</button></div>';
+          return '<div class="av"><span class="text"><span class="title">' + esc(e.title) + '</span>' + (e.rule ? '<span class="desc">' + esc(e.rule) + '</span>' : '') + '</span>' +
+            '<button class="icon ghost" type="button" data-act="add" data-key="' + k + '" aria-label="' + esc('Add ' + e.title + (alt ? ' as an alternate' : ' to the wheel')) + '">' + icon('plus') + '</button></div>';
         }).join('') + '</div></div>' +
       '<button class="primary" type="button" data-act="close">Done</button>';
 
@@ -450,6 +496,7 @@ strong{color:#653c76}
   }
 
   function openDialog() {
+    if (autoTimer) { stopAutoSpin(); if (state.result) state.result.rule = state.result.rule.replace(/ Spinning again in \d…$/, ''); render(); }
     state.dialogOpen = true; state.custom = null; state.customNew = null;
     $('overlay').hidden = false; document.body.classList.add('locked');
     renderDialog(false);
@@ -463,54 +510,50 @@ strong{color:#653c76}
     $('openCustomise').focus();
   }
 
-  function act(name, sid, key) {
-    var f = field(), i, slot, t;
+  function act(name, i, key) {
+    var items = list(), alt = state.tab === 'alt', t, c;
     switch (name) {
       case 'close': closeDialog(); return;
       case 'tabMain': dropNew(); state.tab = 'main'; break;
       case 'tabAlt': dropNew(); state.tab = 'alt'; break;
       case 'up': case 'down':
-        i = indexOf(sid); var j = i + (name === 'up' ? -1 : 1);
-        if (i < 0 || j < 0 || j >= state.slots.length) return;
-        if (f === 'alt') { t = state.slots[i].alt; state.slots[i].alt = state.slots[j].alt; state.slots[j].alt = t; }
-        else swap(state.slots, i, j);
+        var j = i + (name === 'up' ? -1 : 1);
+        if (i === null || j < 0 || j >= items.length) return;
+        swap(items, i, j);
         break;
-      case 'reverse': slot = slotBy(sid); t = slot.key; slot.key = slot.alt; slot.alt = t; break;
-      case 'clear': slot = slotBy(sid); slot[f] = null; prune(); break;
-      case 'remove': state.slots = state.slots.filter(function (s) { return s.sid !== sid; }); dropNew(); prune(); break;
-      case 'startCustom': dropNew(); state.custom = { sid: sid, field: f }; save(); renderDialog(true); render(); return;
+      case 'reverse':
+        // Swap a rule with the alternate in the same spot.
+        while (state.alts.length <= i) state.alts.push(cell(null));
+        if (!state.main[i]) return;
+        t = state.main[i].key; state.main[i].key = state.alts[i].key; state.alts[i].key = t;
+        break;
+      case 'clear': items[i].key = null; prune(); break;
+      case 'remove': items.splice(i, 1); dropNew(); prune(); break;
+      case 'startCustom': dropNew(); c = list()[i]; if (!c) return; state.custom = { id: c.id }; renderDialog(true); return;
       case 'cancelCustom': dropNew(); break;
       case 'saveCustom':
         var input = $('customInput'); var title = input ? input.value.trim() : '';
         if (!title || !state.custom) return;
         var k = 'custom' + state.nextCustom++;
         state.customs[k] = { title: title, rule: '' };
-        slot = slotBy(state.custom.sid); if (slot) slot[state.custom.field] = k;
+        state.main.concat(state.alts).forEach(function (x) { if (x.id === state.custom.id) x.key = k; });
         state.custom = null; state.customNew = null;
         break;
       case 'addCustom':
         dropNew();
-        var freeSlot = f === 'alt' ? state.slots.filter(function (s) { return !s.alt; })[0] : null;
-        if (freeSlot) state.custom = { sid: freeSlot.sid, field: f };
-        else { var nsid = state.nextSid++; state.slots.push({ sid: nsid, key: null, alt: null }); state.custom = { sid: nsid, field: f }; state.customNew = nsid; }
+        c = cell(null); items.push(c); state.custom = { id: c.id }; state.customNew = c.id;
         renderDialog(true); render(); return;
-      case 'shuffle':
-        if (f === 'alt') {
-          var alts = state.slots.map(function (s) { return s.alt; });
-          for (i = alts.length - 1; i > 0; i--) swap(alts, i, Math.floor(Math.random() * (i + 1)));
-          state.slots.forEach(function (s, n) { s.alt = alts[n]; });
-        } else {
-          for (i = state.slots.length - 1; i > 0; i--) swap(state.slots, i, Math.floor(Math.random() * (i + 1)));
-        }
+      case 'addBlank':
+        if (!alt || state.alts.length >= state.main.length) return;
+        state.alts.push(cell(null));
         break;
+      case 'shuffle': shuffle(items); break;
       case 'reset':
-        state.slots = copySlots(DEFAULT_SLOTS, state.nextSid); state.nextSid += DEFAULT_SLOTS.length;
-        state.customs = {}; state.custom = null; state.customNew = null; state.result = null; state.stack = null;
+        setDefaults(); state.custom = null; state.customNew = null; state.result = null; state.stack = null;
         break;
       case 'add':
-        var empty = state.slots.filter(function (s) { return !s[f]; })[0];
-        if (empty) empty[f] = key;
-        else { var s2 = { sid: state.nextSid++, key: null, alt: null }; s2[f] = key; state.slots.push(s2); }
+        var empty = items.filter(function (x) { return !x.key; })[0];
+        if (empty) empty.key = key; else items.push(cell(key));
         break;
       default: return;
     }
